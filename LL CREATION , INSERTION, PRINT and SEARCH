@@ -20,6 +20,7 @@ void insert(node* &head, int r)
     node* node2 = new node(r);
      node2->next = head;
      head = node2;
+     
 }
 
 void print(node* head)
@@ -29,19 +30,39 @@ void print(node* head)
     {
         cout << temp->data << endl;
         temp = temp->next;
+    
     }
 }
+    
+    void search(node* head, int num)
+     {  
+         node* tag = head;
+         while (tag!=NULL)
+         {
+             if (tag->data == num)
+             {
+                 cout << "element is present in LL " << endl; 
+             }
+             
+             
+             tag = tag->next;
+            
+         }
+         
+         
+         
+     }
+
 
 int main() {
    node* node1 = new node(5);
    node* head = node1;
-   //cout << node1->data << endl;
- // cout << node1->next << endl;
-//cout << node1;
-    //print(head);
-   insert(head,7);
-    print(head);
-  
+ insert(head,7);
+ insert(head,3);
+ insert(head,9);
+ print(head);
+ search(head , 3);
+ 
 
     return 0;
 }
