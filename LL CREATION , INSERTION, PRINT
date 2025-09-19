@@ -1,0 +1,47 @@
+
+#include <iostream>
+using namespace std;
+class node
+{
+    public:
+    int data;
+    node* next; //points to next node;
+
+
+node(int d)
+{
+    data = d;
+    next = NULL;
+}
+
+};
+void insert(node* &head, int r)
+{
+    node* node2 = new node(r);
+     node2->next = head;
+     head = node2;
+}
+
+void print(node* head)
+{
+    node* temp = head;
+    while (temp!=NULL)
+    {
+        cout << temp->data << endl;
+        temp = temp->next;
+    }
+}
+
+int main() {
+   node* node1 = new node(5);
+   node* head = node1;
+   //cout << node1->data << endl;
+ // cout << node1->next << endl;
+//cout << node1;
+    //print(head);
+   insert(head,7);
+    print(head);
+  
+
+    return 0;
+}
